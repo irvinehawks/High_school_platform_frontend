@@ -46,7 +46,7 @@ const TeacherAssignmentManagement: React.FC<TeacherAssignmentManagementProps> = 
         apiService.getMyAssignments(teacherId, teacherId), // Pass as userId to find teacher
         apiService.getMyClasses(teacherId, teacherId), // Pass as userId to find teacher
         apiService.getMyStudents(teacherId, teacherId), // Pass as userId to find teacher - for fallback
-        apiService.getAllSubjects() // Get all active subjects as fallback
+        apiService.getAllSubjectsForTeacher() // Get all active subjects as fallback
       ]);
       
       // Extract data from Promise.allSettled results

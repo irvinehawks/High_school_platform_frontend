@@ -42,7 +42,7 @@ const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ activeView, onNavig
         ]);
         
         // Results will always be empty since endpoint doesn't exist
-        const resultsData = { status: 'fulfilled' as const, value: [] };
+        const safeResults: Result[] = [];
         
         // Extract data from Promise.allSettled results
         const safeAssignments = assignmentsData.status === 'fulfilled' && Array.isArray(assignmentsData.value) 
@@ -56,9 +56,6 @@ const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ activeView, onNavig
           : [];
         const safeStudents = studentsData.status === 'fulfilled' && Array.isArray(studentsData.value) 
           ? studentsData.value 
-          : [];
-        const safeResults = resultsData.status === 'fulfilled' && Array.isArray(resultsData.value) 
-          ? resultsData.value 
           : [];
         
         console.log('TeacherDashboard: Data received:', {
@@ -82,10 +79,6 @@ const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ activeView, onNavig
         if (studentsData.status === 'rejected') {
           console.warn('TeacherDashboard: Failed to fetch students:', studentsData.reason);
         }
-        if (resultsData.status === 'rejected') {
-          console.warn('TeacherDashboard: Failed to fetch results (optional):', resultsData.reason);
-        }
-        
         setAssignments(safeAssignments);
         setResults(safeResults);
         setExams(safeExams);

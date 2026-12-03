@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../contexts/AuthContext';
-import { SignupRequest, Role } from '../types';
+import { SignupRequest, Role, STAFF_ROLES } from '../types';
 import { Link } from 'react-router-dom';
 
 const SignupPage: React.FC = () => {
@@ -64,7 +64,13 @@ const SignupPage: React.FC = () => {
               >
                 <option value={Role.STUDENT}>Student</option>
                 <option value={Role.TEACHER}>Teacher</option>
-                <option value={Role.STAFF}>Staff</option>
+                <optgroup label="Staff">
+                  {STAFF_ROLES.map(role => (
+                    <option key={role} value={role}>
+                      {role.split('_').map(part => part.charAt(0) + part.slice(1).toLowerCase()).join(' ')}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
               {errors.role && (
                 <p className="mt-1 text-sm text-red-600">{errors.role.message}</p>

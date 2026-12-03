@@ -225,7 +225,7 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ activeView = 'dashb
                 <div key={result.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors">
                   <div className="flex-1">
                     <div className="flex items-center mb-2">
-                      <h4 className="text-lg font-semibold text-gray-900 mr-3">Exam ID: {result.examId}</h4>
+                      <h4 className="text-lg font-semibold text-gray-900 mr-3">Exam ID: {result.exam.id}</h4>
                       <span className={`px-3 py-1 rounded-full text-sm font-bold ${gradeColor}`}>
                         Grade: {result.grade}
                       </span>

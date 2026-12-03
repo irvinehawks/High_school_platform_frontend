@@ -190,7 +190,8 @@ const StudentManagement: React.FC<StudentManagementProps> = ({ onClose }) => {
       classId: student.classId,
       enrollmentDate: student.enrollmentDate || '',
       username: student.username || '',
-      password: '' // Don't show password for security
+      password: '', // Don't show password for security
+      subjectIds: student.subjectIds || []
     });
     setShowForm(true);
   };

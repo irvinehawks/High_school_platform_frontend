@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { UserDto, Role } from '../types';
+import { UserDto, Role, STAFF_ROLES } from '../types';
 import { apiService } from '../services/api';
 import { 
   Users, 
@@ -14,12 +14,15 @@ import {
   RefreshCw
 } from 'lucide-react';
 
+const formatRole = (role: Role) =>
+  role.split('_').map(part => part.charAt(0) + part.slice(1).toLowerCase()).join(' ');
+
 const UserManagement: React.FC = () => {
   const [users, setUsers] = useState<UserDto[]>([]);
   const [filteredUsers, setFilteredUsers] = useState<UserDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const [roleFilter, setRoleFilter] = useState<Role | 'ALL'>('ALL');
+  const [roleFilter, setRoleFilter] = useState<Role | 'ALL' | 'STAFF'>('ALL');
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'ACTIVE' | 'INACTIVE'>('ALL');
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
@@ -80,7 +83,9 @@ const UserManagement: React.FC = () => {
 
     // Role filter
     if (roleFilter !== 'ALL') {
-      filtered = filtered.filter(user => user.role === roleFilter);
+      filtered = filtered.filter(user =>
+        roleFilter === 'STAFF' ? STAFF_ROLES.includes(user.role) : user.role === roleFilter
+      );
     }
 
     // Status filter
@@ -196,11 +201,14 @@ const UserManagement: React.FC = () => {
   };
 
   const getRoleBadgeColor = (role: Role) => {
+    if (STAFF_ROLES.includes(role)) {
+      return 'bg-yellow-100 text-yellow-800';
+    }
+
     switch (role) {
       case Role.ADMIN: return 'bg-red-100 text-red-800';
       case Role.TEACHER: return 'bg-blue-100 text-blue-800';
       case Role.STUDENT: return 'bg-green-100 text-green-800';
-      case Role.STAFF: return 'bg-yellow-100 text-yellow-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -252,14 +260,14 @@ const UserManagement: React.FC = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
             <select
               value={roleFilter}
-              onChange={(e) => setRoleFilter(e.target.value as Role | 'ALL')}
+              onChange={(e) => setRoleFilter(e.target.value as Role | 'ALL' | 'STAFF')}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="ALL">All Roles</option>
-              <option value={Role.ADMIN}>Admin</option>
-              <option value={Role.TEACHER}>Teacher</option>
-              <option value={Role.STUDENT}>Student</option>
-              <option value={Role.STAFF}>Staff</option>
+              <option value="STAFF">Staff</option>
+              {Object.values(Role).map(role => (
+                <option key={role} value={role}>{formatRole(role)}</option>
+              ))}
             </select>
           </div>
 
@@ -476,10 +484,9 @@ const UserManagement: React.FC = () => {
                     className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                     required
                   >
-                    <option value={Role.STUDENT}>Student</option>
-                    <option value={Role.TEACHER}>Teacher</option>
-                    <option value={Role.STAFF}>Staff</option>
-                    <option value={Role.ADMIN}>Admin</option>
+                    {Object.values(Role).map(role => (
+                      <option key={role} value={role}>{formatRole(role)}</option>
+                    ))}
                   </select>
                 </div>
                 <div>
@@ -586,10 +593,9 @@ const UserManagement: React.FC = () => {
                     className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                     required
                   >
-                    <option value={Role.STUDENT}>Student</option>
-                    <option value={Role.TEACHER}>Teacher</option>
-                    <option value={Role.STAFF}>Staff</option>
-                    <option value={Role.ADMIN}>Admin</option>
+                    {Object.values(Role).map(role => (
+                      <option key={role} value={role}>{formatRole(role)}</option>
+                    ))}
                   </select>
                 </div>
                 <div>

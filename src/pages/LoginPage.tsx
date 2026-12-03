@@ -31,9 +31,6 @@ const LoginPage: React.FC = () => {
         case 'STUDENT':
           navigate('/student/dashboard');
           break;
-        case 'STAFF':
-          navigate('/staff/dashboard');
-          break;
         default:
           navigate('/dashboard');
       }

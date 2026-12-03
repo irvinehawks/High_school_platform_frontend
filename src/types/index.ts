@@ -15,6 +15,19 @@ export enum Role {
   HUMAN_RESOURCES = 'HUMAN_RESOURCES'
 }
 
+export const STAFF_ROLES: Role[] = [
+  Role.BURSER,
+  Role.CASHIER,
+  Role.IT_TECHNICIAN,
+  Role.LIBRARIAN,
+  Role.SECURITY,
+  Role.CLEANER,
+  Role.MAINTENANCE,
+  Role.RECEPTIONIST,
+  Role.ACCOUNTANT,
+  Role.HUMAN_RESOURCES
+];
+
 export enum Gender {
   MALE = 'MALE',
   FEMALE = 'FEMALE'
@@ -140,8 +153,8 @@ export interface SchoolClass {
   description?: string;
   capacity: number;
   isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface Subject {
@@ -204,6 +217,7 @@ export interface Teacher {
   employeeNumber: string;
   firstName: string;
   lastName: string;
+  username?: string;
   email?: string;
   phoneNumber?: string;
   dateOfBirth?: string;

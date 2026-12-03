@@ -42,7 +42,7 @@ const TeacherTimetableManagement: React.FC<TeacherTimetableManagementProps> = ({
         apiService.getMyTimetables(teacherId, teacherId), // Pass as userId to find teacher
         apiService.getMyClasses(teacherId, teacherId), // Pass as userId to find teacher
         apiService.getMyStudents(teacherId, teacherId), // Pass as userId to find teacher - for fallback
-        apiService.getAllSubjects() // Get all active subjects from API
+        apiService.getAllSubjectsForTeacher() // Get all active subjects from API
       ]);
       
       // Extract data from Promise.allSettled results

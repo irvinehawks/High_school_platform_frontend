@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { apiService } from '../services/api';
-import { ClassWithDetailsDto, StudentDto, TeacherDto, SchoolClass } from '../types';
+import { ClassWithDetailsDto, StudentDto, TeacherDto, SchoolClass, ParentDto } from '../types';
 
 interface AdminReportsProps {
   onClose: () => void;
@@ -10,6 +10,7 @@ const AdminReports: React.FC<AdminReportsProps> = ({ onClose }) => {
   const [classes, setClasses] = useState<ClassWithDetailsDto[]>([]);
   const [students, setStudents] = useState<StudentDto[]>([]);
   const [teachers, setTeachers] = useState<TeacherDto[]>([]);
+  const [parents, setParents] = useState<ParentDto[]>([]);
   const [classesWithoutTeacher, setClassesWithoutTeacher] = useState<SchoolClass[]>([]);
   const [classesWithTeacher, setClassesWithTeacher] = useState<SchoolClass[]>([]);
   const [assignedTeachers, setAssignedTeachers] = useState<TeacherDto[]>([]);
@@ -43,6 +44,9 @@ const AdminReports: React.FC<AdminReportsProps> = ({ onClose }) => {
       setClassesWithoutTeacher(classesWithoutTeacherData);
       setClassesWithTeacher(classesWithTeacherData);
       setAssignedTeachers(assignedTeachersData);
+      await apiService.getAllParents().then(setParents).catch(error => {
+        console.error('Error fetching parents:', error);
+      });
     } catch (error) {
       console.error('Error fetching data:', error);
     } finally {
@@ -65,6 +69,8 @@ const AdminReports: React.FC<AdminReportsProps> = ({ onClose }) => {
   const getActiveTeachers = () => {
     return teachers.filter(teacher => teacher.isActive).length;
   };
+
+  const getTotalParents = () => parents.length;
 
   const getClassCapacityUtilization = () => {
     const totalCapacity = classes.reduce((sum, cls) => sum + cls.capacity, 0);

@@ -51,7 +51,7 @@ const TeacherExamManagement: React.FC<TeacherExamManagementProps> = ({ teacherId
         apiService.getMyClasses(teacherId, teacherId), // Pass as userId to find teacher - use assigned classes only
         apiService.getExamTimetable(),
         apiService.getMyStudents(teacherId, teacherId), // Pass as userId to find teacher - for fallback
-        apiService.getAllSubjects() // Get all active subjects
+        apiService.getAllSubjectsForTeacher() // Get all active subjects
       ]);
       
       // Extract data from Promise.allSettled results

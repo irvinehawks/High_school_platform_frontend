@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '../contexts/AuthContext';
 import { apiService } from '../services/api';
-import { StudentDto, SchoolClass, SignupRequest, Role, User, Teacher, ClassWithDetailsDto } from '../types';
-import { Link } from 'react-router-dom';
+import { StudentDto, Teacher, ClassWithDetailsDto } from '../types';
 import StudentManagement from '../components/StudentManagement';
 import TeacherManagement from '../components/TeacherManagement';
 import ClassManagement from '../components/ClassManagement';
@@ -17,11 +15,9 @@ interface AdminDashboardProps {
   onNavigationChange: (view: ActiveView) => void;
 }
 
-const AdminDashboard: React.FC<AdminDashboardProps> = ({ activeView, onNavigationChange }) => {
-  const { user } = useAuth();
+const AdminDashboard: React.FC<AdminDashboardProps> = ({ activeView }) => {
   const [students, setStudents] = useState<StudentDto[]>([]);
   const [classes, setClasses] = useState<ClassWithDetailsDto[]>([]);
-  const [users, setUsers] = useState<User[]>([]);
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [loading, setLoading] = useState(true);
   const [showStudentManagement, setShowStudentManagement] = useState<boolean>(false);
@@ -32,24 +28,21 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ activeView, onNavigatio
   const fetchData = React.useCallback(async () => {
     try {
       setLoading(true);
-      const [studentsData, classesData, usersData, teachersData] = await Promise.all([
+      const [studentsData, classesData, teachersData] = await Promise.all([
         apiService.getAllStudents(),
         apiService.getAllClassesWithDetails(),
-        apiService.getAllUsers(),
         apiService.getAllTeachers()
       ]);
       
       // Ensure arrays are set properly
       setStudents(Array.isArray(studentsData) ? studentsData : []);
       setClasses(Array.isArray(classesData) ? classesData : []);
-      setUsers(Array.isArray(usersData) ? usersData : []);
       setTeachers(Array.isArray(teachersData) ? teachersData : []);
     } catch (error) {
       console.error('Error fetching data:', error);
       // Set empty arrays on error
       setStudents([]);
       setClasses([]);
-      setUsers([]);
       setTeachers([]);
     } finally {
       setLoading(false);

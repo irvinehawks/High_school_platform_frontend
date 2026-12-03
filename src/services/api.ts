@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
-import { LoginRequest, LoginResponse, SignupRequest, SignupResponse, StudentDto, SchoolClass, Assignment, AssignmentSubmission, Result, Timetable, User, UserDto, Teacher, Exam, ExamTimetable, ClassEnrollmentDto, TeacherAssignmentDto, ClassWithDetailsDto, TeacherDto, Role, SubjectDto, Subject, ClassSubjectDto, StudentSubjectDto, TeacherSubjectDto, ParentDto } from '../types';
+import { LoginRequest, LoginResponse, SignupRequest, SignupResponse, StudentDto, SchoolClass, Assignment, AssignmentSubmission, Result, Timetable, UserDto, Teacher, Exam, ExamTimetable, ClassEnrollmentDto, TeacherAssignmentDto, ClassWithDetailsDto, TeacherDto, Role, SubjectDto, Subject, ClassSubjectDto, StudentSubjectDto, TeacherSubjectDto, ParentDto } from '../types';
 import { authManager } from '../utils/authManager';
 
 const API_BASE_URL = 'http://localhost:8080/api';
@@ -372,7 +372,7 @@ class ApiService {
   }
 
   // Teacher Subject Management
-  async getAllSubjects(): Promise<Subject[]> {
+  async getAllSubjectsForTeacher(): Promise<Subject[]> {
     const response: AxiosResponse<Subject[]> = await this.api.get('/teacher/subjects');
     return response.data;
   }
@@ -698,12 +698,12 @@ class ApiService {
     return response.data;
   }
 
-  async createSubject(subject: SubjectDto): Promise<SubjectDto> {
+  async createSubject(subject: Omit<SubjectDto, 'id'>): Promise<SubjectDto> {
     const response: AxiosResponse<SubjectDto> = await this.api.post('/subjects', subject);
     return response.data;
   }
 
-  async updateSubject(id: number, subject: SubjectDto): Promise<SubjectDto> {
+  async updateSubject(id: number, subject: Partial<SubjectDto>): Promise<SubjectDto> {
     const response: AxiosResponse<SubjectDto> = await this.api.put(`/subjects/${id}`, subject);
     return response.data;
   }
@@ -768,11 +768,6 @@ class ApiService {
   }
 
   // Teacher-Subject Management
-  async getTeacherSubjects(teacherId: number): Promise<TeacherSubjectDto[]> {
-    const response: AxiosResponse<TeacherSubjectDto[]> = await this.api.get(`/subjects/teacher/${teacherId}`);
-    return response.data;
-  }
-
   async getSubjectsForTeacherAndClass(teacherId: number, classId: number): Promise<SubjectDto[]> {
     const response: AxiosResponse<SubjectDto[]> = await this.api.get(`/subjects/teacher/${teacherId}/class/${classId}`);
     return response.data;
